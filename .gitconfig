@@ -17,7 +17,6 @@
 [core]
     pager = delta
     excludesFile = ~/.gitignore
-    fsmonitor = true
     untrackedCache = true
 
 [log]
