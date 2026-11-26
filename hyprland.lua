@@ -177,6 +177,8 @@ hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURC
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("light -A 10"), { repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("light -U 10"), { repeating = true })
 
+hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
+
 hl.device({
     name = "ydotoold-virtual-device",
     kb_layout = "us",
@@ -262,6 +264,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sleep 2 && blueman-applet")
     hl.exec_cmd("sleep 2 && teams-for-linux")
     hl.exec_cmd("sleep 2 && thunderbird")
+    hl.exec_cmd("sleep 2 && onedrive_tray")
 end)
 
 
