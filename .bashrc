@@ -273,8 +273,6 @@ if [ -f ~/bin/fzf-git.sh ]; then
 	. ~/bin/fzf-git.sh
 fi
 
-eval $(keychain --eval --quiet id_ed25519)
-
 # pyenv
 export PYENV_ROOT="$HOME/.pyenv"
 command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"

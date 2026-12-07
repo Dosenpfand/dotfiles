@@ -15,6 +15,7 @@ hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("GTK_THEME", "Adwaita:dark")
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/gcr/ssh")
 
 hl.device({
     name = "epic-mouse-v1",
@@ -262,7 +263,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("sleep 2 && wlsunset -l 48.21 -L 16.36")
     hl.exec_cmd("sleep 2 && keepassxc")
     hl.exec_cmd("sleep 2 && blueman-applet")
-    hl.exec_cmd("sleep 2 && teams-for-linux")
+    -- Hyprland isn't a desktop Electron recognizes, so it would fall back to an
+    -- unstable key store and lose the login cookies; force the gnome-keyring backend
+    hl.exec_cmd("sleep 2 && teams-for-linux --password-store=gnome-libsecret")
     hl.exec_cmd("sleep 2 && thunderbird")
     hl.exec_cmd("sleep 2 && onedrive_tray")
 end)
