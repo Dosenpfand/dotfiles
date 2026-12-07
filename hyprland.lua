@@ -178,7 +178,9 @@ hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURC
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("light -A 10"), { repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("light -U 10"), { repeating = true })
 
-hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f -'))
+local satty = 'satty --filename - --copy-command wl-copy --early-exit --output-filename ~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png'
+hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | ' .. satty))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim - | ' .. satty))
 
 hl.device({
     name = "ydotoold-virtual-device",
@@ -235,6 +237,10 @@ hl.config({
         disable_hyprland_logo = true,
         disable_splash_rendering = true,
     },
+    ecosystem = {
+        no_donation_nag = true,
+        no_update_news = true,
+    },
     -- “no gaps when only”
     -- Main modifier
     -- Main binds
@@ -255,6 +261,8 @@ hl.on("hyprland.start", function()
     -- wireplumber outlives Hyprland sessions and can leave ALSA cards on the
     -- "off" profile after re-login/dock changes; restart it so it re-selects profiles
     hl.exec_cmd("systemctl --user restart wireplumber")
+    hl.exec_cmd("dbus-update-activation-environment --systemd GTK_THEME QT_QPA_PLATFORM XDG_CURRENT_DESKTOP")
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark && gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
     hl.exec_cmd("waybar")
     hl.exec_cmd("dunst")
     hl.exec_cmd("systemctl --user start hypridle")

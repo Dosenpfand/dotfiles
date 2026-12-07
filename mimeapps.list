@@ -1,0 +1,22 @@
+[Default Applications]
+x-scheme-handler/mailto=userapp-Thunderbird-8WSNZ3.desktop
+x-scheme-handler/mid=userapp-Thunderbird-8WSNZ3.desktop
+message/rfc822=userapp-Thunderbird-8WSNZ3.desktop
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-PJHNZ3.desktop
+x-scheme-handler/web+msteams=teams-for-linux.desktop
+text/html=firefox.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+x-scheme-handler/about=firefox.desktop
+x-scheme-handler/unknown=firefox.desktop
+application/xhtml+xml=firefox.desktop
+x-scheme-handler/infinity-key-ims-ru=infinity-key-ims-ru-handler.desktop
+
+[Added Associations]
+x-scheme-handler/mailto=userapp-Thunderbird-8WSNZ3.desktop;org.mozilla.Thunderbird.desktop;
+x-scheme-handler/mid=userapp-Thunderbird-8WSNZ3.desktop;org.mozilla.Thunderbird.desktop;
+message/rfc822=org.mozilla.Thunderbird.desktop;userapp-Thunderbird-8WSNZ3.desktop;
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-PJHNZ3.desktop;org.mozilla.Thunderbird.desktop;
+text/x-patch=com.microsoft.VSCode.desktop;
+text/plain=com.microsoft.VSCode.desktop;
+x-scheme-handler/web+msteams=teams-for-linux.desktop;

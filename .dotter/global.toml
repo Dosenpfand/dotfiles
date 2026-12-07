@@ -21,7 +21,13 @@ depends = []
 "ripgreprc" = "~/.ripgreprc"
 "alacritty.toml" = "~/.config/alacritty/alacritty.toml"
 ".tmux.conf" = "~/.tmux.conf"
+"gtk/gtk3-settings.ini" = "~/.config/gtk-3.0/settings.ini"
+"gtk/gtk4-settings.ini" = "~/.config/gtk-4.0/settings.ini"
+"mimeapps.list" = "~/.config/mimeapps.list"
 "bin/frg.sh" = "~/bin/frg"
 "bin/clg.sh" = { target = "~/bin/clg", type = "symbolic" }
+"bin/llm.sh" = "~/bin/llm"
+"llama/models.ini" = "~/.config/llama/models.ini"
+"pi/extensions/llm-autostart.ts" = "~/.pi/agent/extensions/llm-autostart.ts"
 
 [default.variables]

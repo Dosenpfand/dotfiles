@@ -2,7 +2,7 @@
     "[python]": {
         "editor.formatOnType": true,
         "editor.defaultFormatter": "ms-python.black-formatter",
-        "editor.formatOnSave": false
+        "editor.formatOnSave": true
     },
     "editor.unicodeHighlight.nonBasicASCII": false,
     "redhat.telemetry.enabled": false,
@@ -105,5 +105,13 @@
     "github.copilot.enable": {
         "*": false
     },
-    "github.copilot.nextEditSuggestions.enabled": false
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "rewrap.wrappingColumn": 80,
+    "editor.largeFileOptimizations": false,
+    "diffEditor.renderSideBySide": false,
+    "[markdown]": {
+        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+    },
+    "html.format.extraLiners": "",
+    "html.format.templating": true
 }
