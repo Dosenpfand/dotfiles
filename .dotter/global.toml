@@ -29,5 +29,6 @@ depends = []
 "bin/llm.sh" = "~/bin/llm"
 "llama/models.ini" = "~/.config/llama/models.ini"
 "pi/extensions/llm-autostart.ts" = "~/.pi/agent/extensions/llm-autostart.ts"
+"pi/models.json" = "~/.pi/agent/models.json"
 
 [default.variables]

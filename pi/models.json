@@ -1,0 +1,51 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "llama.cpp": {
+      "modelOverrides": {
+        "MiniCPM5-15B-A2.5B-Q4_K_M": {
+          "reasoning": true,
+          "maxTokens": 32768,
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              }
+            }
+          }
+        },
+        "Qwen3.6-35B-A3B-UD-IQ4_XS": {
+          "reasoning": true,
+          "maxTokens": 32768,
+          "compat": {
+            "thinkingFormat": "qwen-chat-template"
+          }
+        },
+        "Qwen4-35B-A3B-IQ3_XXS": {
+          "reasoning": true,
+          "maxTokens": 32768,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort",
+                "omitWhenOff": true
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

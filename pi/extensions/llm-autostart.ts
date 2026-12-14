@@ -31,8 +31,20 @@ function startRouter(): void {
 
 export default function (pi: ExtensionAPI) {
   pi.on("session_start", async (event, ctx) => {
+    const refreshModels = () =>
+      ctx.modelRegistry.refresh({
+        providers: ["llama.cpp"],
+        allowNetwork: true,
+        signal: AbortSignal.timeout(15_000),
+      });
+
     if (event.reason !== "startup") return;
-    if (await healthy()) return;
+    // pi only re-reads the router's model list on its own when /llama is used, so refresh it on
+    // every startup: models added to ~/models or models.ini then show up in /model.
+    if (await healthy()) {
+      await refreshModels().catch(() => {});
+      return;
+    }
 
     ctx.ui.setStatus("llm", "starting llama.cpp router…");
     try {
@@ -46,11 +58,7 @@ export default function (pi: ExtensionAPI) {
         return;
       }
       // Re-read the router's model list now that it is reachable.
-      await ctx.modelRegistry.refresh({
-        providers: ["llama.cpp"],
-        allowNetwork: true,
-        signal: AbortSignal.timeout(15_000),
-      });
+      await refreshModels();
       ctx.ui.notify("llama.cpp router started", "info");
     } catch (error) {
       ctx.ui.notify(`llama.cpp router failed to start: ${error}`, "warning");
