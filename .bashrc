@@ -253,6 +253,7 @@ function whatsmyip ()
 eval "$(starship init bash)"
 
 # fzf
+export FZF_DEFAULT_OPTS="--bind 'shift-page-up:preview-page-up,shift-page-down:preview-page-down'"
 if fzf --bash >/dev/null 2>&1; then
 	eval "$(fzf --bash)"
 else
