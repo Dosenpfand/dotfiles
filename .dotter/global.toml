@@ -31,5 +31,6 @@ depends = []
 "llama/models.ini" = "~/.config/llama/models.ini"
 "pi/extensions/llm-autostart.ts" = "~/.pi/agent/extensions/llm-autostart.ts"
 "pi/models.json" = "~/.pi/agent/models.json"
+"nvim/init.lua" = "~/.config/nvim/init.lua"
 
 [default.variables]
