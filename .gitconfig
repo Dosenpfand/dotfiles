@@ -1,15 +1,6 @@
 [user]
-{{#if name}}
-    name = {{name}}
-{{else}}
     name = Dosenpfand
-{{/if}}
-
-{{#if email}}
-    email = {{email}}
-{{else}}
     email = git@sad.bz
-{{/if}}
 
 [credential]
     helper = store
@@ -43,7 +34,6 @@
     default = simple
     autoSetupRemote = true
     followTags = true
-    pushoption = merge_request.create
 
 [fetch]
         prune = true
@@ -110,7 +100,7 @@
     # Rebasing
     force-push = push --force-with-lease
     fixup = "!git log --oneline --no-decorate --no-merges | fzf -0 --preview 'git show --color=always --format=oneline {1}' | awk '{print $1}' | xargs -r git commit --fixup"
-    rebase-mergebase = "!git rebase -i $(git merge-base HEAD main)"
+    rebase-mergebase = "!f() { git rebase -i $(git merge-base HEAD ${1:-main}); }; f"
 
     # FZF helpers
     # Mostly from https://fortes.com/2022/make-git-better-with-fzf/
@@ -121,5 +111,9 @@
     stash-pop = "!git stash list | fzf -0 --preview 'git show --pretty=oneline --color=always --patch \"$(echo {} | cut -d: -f1)\"' | cut -d: -f1 | xargs -r git stash pop"
 
     # Worktree management
-    wt-add = "!f() { git worktree add ../$1 -b $1; }; f"
-	wt-checkout = "!f() { git worktree add ../$1 $1; }; f"
+    wt-root = "!f() { c=$(git rev-parse --path-format=absolute --git-common-dir) || return; if [ \"$(git config --bool core.bare)\" = true ]; then case \"${c##*/}\" in .bare|.git) dirname \"$c\" ;; *) echo \"$c\" ;; esac; else dirname \"$(dirname \"$c\")\"; fi; }; f"
+    wt-add = "!f() { n=$1; shift; r=$(git wt-root) && git worktree add \"$r/$n\" -b \"$n\" \"$@\"; }; f"
+    wt-checkout = "!f() { r=$(git wt-root) && git worktree add \"$r/$1\" \"$1\"; }; f"
+
+[include]
+    path = ~/.gitconfig.local
